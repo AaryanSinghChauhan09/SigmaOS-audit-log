@@ -1,0 +1,8 @@
+[component]
+name = "audit-log"
+version = "0.1.0"
+category = "security"
+description = "Structured security audit logging with tamper-evident chaining"
+maintainer = "AaryanSinghChauhan09"
+license = "GPL-3.0-or-later"
+rolling = true
