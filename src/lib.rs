@@ -202,4 +202,34 @@ mod tests {
         let s2 = log.append(EventKind::Auth, "u", "c").unwrap();
         assert_eq!((s0, s1, s2), (0, 1, 2));
     }
+
+    // Arrange: audit log with 5 events of mixed EventKind
+    // Act: events().iter().filter(|e| e.kind == EventKind::PackageChange).count()
+    // Assert: returns exactly 2 PackageChange events
+    #[test]
+    fn test_event_kind_filter_counts_correctly_aaa() {
+        let mut log = AuditLog::new();
+        log.append(EventKind::Auth, "user", "login").unwrap();
+        log.append(EventKind::PackageChange, "sigma-pkg", "installed net-1.0").unwrap();
+        log.append(EventKind::FirewallChange, "sigma-pf", "added rule").unwrap();
+        log.append(EventKind::PackageChange, "sigma-pkg", "upgraded curl-8.0").unwrap();
+        log.append(EventKind::ConfigChange, "admin", "updated sysctl").unwrap();
+        let pkg_count = log.events().iter().filter(|e| e.kind == EventKind::PackageChange).count();
+        assert_eq!(pkg_count, 2);
+    }
+
+    // Arrange: log with 3 events, verify chain ok
+    // Act: append one more event, verify chain again
+    // Assert: chain still valid after extension
+    #[test]
+    fn test_chain_valid_after_extension_aaa() {
+        let mut log = AuditLog::new();
+        log.append(EventKind::Auth, "root", "boot").unwrap();
+        log.append(EventKind::ProcessLifecycle, "root", "init sigma").unwrap();
+        log.append(EventKind::ConfigChange, "root", "read config").unwrap();
+        assert!(log.verify_chain().is_ok());
+        log.append(EventKind::ConfigChange, "admin", "applied sysctl").unwrap();
+        assert!(log.verify_chain().is_ok());
+        assert_eq!(log.len(), 4);
+    }
 }
