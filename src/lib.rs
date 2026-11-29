@@ -126,6 +126,14 @@ impl AuditLog {
     pub fn len(&self) -> usize { self.events.len() }
     pub fn is_empty(&self) -> bool { self.events.is_empty() }
     pub fn events(&self) -> &[AuditEvent] { &self.events }
+
+    /// Restore a previously persisted event list. Events are inserted
+    /// verbatim (never recomputed), preserving the append-only invariant.
+    /// `next_seq` resumes after the highest recorded sequence.
+    pub fn restore(events: Vec<AuditEvent>) -> Self {
+        let next_seq = events.iter().map(|e| e.sequence).max().map_or(0, |m| m + 1);
+        Self { events, next_seq }
+    }
 }
 
 #[cfg(test)]
