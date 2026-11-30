@@ -88,7 +88,11 @@ impl AuditLog {
         }
         let seq = self.next_seq;
         self.next_seq += 1;
-        let prev_hash = self.events.last().map(|e| e.event_hash.clone()).unwrap_or_default();
+        let prev_hash = self
+            .events
+            .last()
+            .map(|e| e.event_hash.clone())
+            .unwrap_or_default();
         let event_hash = Self::hash_event(seq, &kind, actor, description, &prev_hash);
         self.events.push(AuditEvent {
             sequence: seq,
@@ -123,9 +127,15 @@ impl AuditLog {
         Ok(())
     }
 
-    pub fn len(&self) -> usize { self.events.len() }
-    pub fn is_empty(&self) -> bool { self.events.is_empty() }
-    pub fn events(&self) -> &[AuditEvent] { &self.events }
+    pub fn len(&self) -> usize {
+        self.events.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.events.is_empty()
+    }
+    pub fn events(&self) -> &[AuditEvent] {
+        &self.events
+    }
 
     /// Restore a previously persisted event list. Events are inserted
     /// verbatim (never recomputed), preserving the append-only invariant.
@@ -146,7 +156,8 @@ mod tests {
     #[test]
     fn test_single_event_chain_valid_aaa() {
         let mut log = AuditLog::new();
-        log.append(EventKind::Auth, "root", "login succeeded").unwrap();
+        log.append(EventKind::Auth, "root", "login succeeded")
+            .unwrap();
         assert!(log.verify_chain().is_ok());
     }
 
@@ -156,9 +167,24 @@ mod tests {
     #[test]
     fn test_multi_event_chain_valid_aaa() {
         let mut log = AuditLog::new();
-        log.append(EventKind::PackageChange, "sigma-pkg", "installed sigma-net-1.0").unwrap();
-        log.append(EventKind::GenerationSwitch, "sigma-gen", "activated generation 2").unwrap();
-        log.append(EventKind::FirewallChange, "sigma-pf", "added rule deny inbound 22").unwrap();
+        log.append(
+            EventKind::PackageChange,
+            "sigma-pkg",
+            "installed sigma-net-1.0",
+        )
+        .unwrap();
+        log.append(
+            EventKind::GenerationSwitch,
+            "sigma-gen",
+            "activated generation 2",
+        )
+        .unwrap();
+        log.append(
+            EventKind::FirewallChange,
+            "sigma-pf",
+            "added rule deny inbound 22",
+        )
+        .unwrap();
         assert!(log.verify_chain().is_ok());
         assert_eq!(log.len(), 3);
     }
@@ -172,7 +198,10 @@ mod tests {
         log.append(EventKind::Auth, "root", "login").unwrap();
         // Tamper
         log.events[0].event_hash = "tampered".to_string();
-        assert!(matches!(log.verify_chain(), Err(AuditError::ChainBroken(0))));
+        assert!(matches!(
+            log.verify_chain(),
+            Err(AuditError::ChainBroken(0))
+        ));
     }
 
     // Arrange: empty actor
@@ -218,11 +247,19 @@ mod tests {
     fn test_event_kind_filter_counts_correctly_aaa() {
         let mut log = AuditLog::new();
         log.append(EventKind::Auth, "user", "login").unwrap();
-        log.append(EventKind::PackageChange, "sigma-pkg", "installed net-1.0").unwrap();
-        log.append(EventKind::FirewallChange, "sigma-pf", "added rule").unwrap();
-        log.append(EventKind::PackageChange, "sigma-pkg", "upgraded curl-8.0").unwrap();
-        log.append(EventKind::ConfigChange, "admin", "updated sysctl").unwrap();
-        let pkg_count = log.events().iter().filter(|e| e.kind == EventKind::PackageChange).count();
+        log.append(EventKind::PackageChange, "sigma-pkg", "installed net-1.0")
+            .unwrap();
+        log.append(EventKind::FirewallChange, "sigma-pf", "added rule")
+            .unwrap();
+        log.append(EventKind::PackageChange, "sigma-pkg", "upgraded curl-8.0")
+            .unwrap();
+        log.append(EventKind::ConfigChange, "admin", "updated sysctl")
+            .unwrap();
+        let pkg_count = log
+            .events()
+            .iter()
+            .filter(|e| e.kind == EventKind::PackageChange)
+            .count();
         assert_eq!(pkg_count, 2);
     }
 
@@ -233,10 +270,13 @@ mod tests {
     fn test_chain_valid_after_extension_aaa() {
         let mut log = AuditLog::new();
         log.append(EventKind::Auth, "root", "boot").unwrap();
-        log.append(EventKind::ProcessLifecycle, "root", "init sigma").unwrap();
-        log.append(EventKind::ConfigChange, "root", "read config").unwrap();
+        log.append(EventKind::ProcessLifecycle, "root", "init sigma")
+            .unwrap();
+        log.append(EventKind::ConfigChange, "root", "read config")
+            .unwrap();
         assert!(log.verify_chain().is_ok());
-        log.append(EventKind::ConfigChange, "admin", "applied sysctl").unwrap();
+        log.append(EventKind::ConfigChange, "admin", "applied sysctl")
+            .unwrap();
         assert!(log.verify_chain().is_ok());
         assert_eq!(log.len(), 4);
     }

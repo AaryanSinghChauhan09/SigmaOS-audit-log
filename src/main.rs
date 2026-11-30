@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -78,7 +80,9 @@ fn main() {
                 let kind = parse_kind(&args[1])?;
                 let actor = &args[2];
                 let description = args[3..].join(" ");
-                let seq = log.append(kind, actor, &description).map_err(|e| e.to_string())?;
+                let seq = log
+                    .append(kind, actor, &description)
+                    .map_err(|e| e.to_string())?;
                 save(&log)?;
                 println!("appended event seq={seq}");
             }
@@ -103,7 +107,14 @@ fn main() {
             }
             "status" => {
                 println!("events: {}", log.len());
-                println!("chain: {}", if log.verify_chain().is_ok() { "valid" } else { "BROKEN" });
+                println!(
+                    "chain: {}",
+                    if log.verify_chain().is_ok() {
+                        "valid"
+                    } else {
+                        "BROKEN"
+                    }
+                );
                 println!("state: {}", state_path().display());
             }
             other => return Err(format!("unknown command: {other}")),
