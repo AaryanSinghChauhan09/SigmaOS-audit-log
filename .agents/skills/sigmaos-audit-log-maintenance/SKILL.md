@@ -1,6 +1,6 @@
 ---
 name: sigmaos-audit-log-maintenance
-description: Maintain SigmaOS-audit-log (system): Structured security audit logging with tamper-evident chaining
+description: "Maintain SigmaOS-audit-log (system): Structured security audit logging with tamper-evident chaining"
 ---
 
 # SigmaOS-audit-log Maintenance & Parity Skill
