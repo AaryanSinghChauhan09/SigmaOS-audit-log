@@ -6,3 +6,6 @@ description = "Structured security audit logging with tamper-evident chaining"
 maintainer = "AaryanSinghChauhan09"
 license = "GPL-3.0-or-later"
 rolling = true
+
+[maturity]
+status = "implemented"
