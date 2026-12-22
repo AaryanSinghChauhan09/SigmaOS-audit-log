@@ -3,7 +3,7 @@ name = "sigmaos_audit_log"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Audit Log — structured security audit logging with tamper-evident chaining"
+description = "Structured security audit logging with tamper-evident chaining"
 
 [lib]
 path = "src/lib.rs"
