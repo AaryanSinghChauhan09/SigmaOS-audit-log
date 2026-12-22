@@ -6,7 +6,7 @@ Structured security audit logging with tamper-evident chaining
 
 SigmaOS-audit-log is a SigmaOS component. **Category:** security
 
-**Provides:** (none declared)
+**Provides:** `sigma-audit`, `sigmaos-audit-log`
 
 **Depends on:** (none)
 
