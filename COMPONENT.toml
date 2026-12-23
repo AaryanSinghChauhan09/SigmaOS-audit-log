@@ -4,6 +4,7 @@ version = "0.1.0"
 category = "security"
 description = "Structured security audit logging with tamper-evident chaining"
 maintainer = "AaryanSinghChauhan09"
+language = "rust"
 license = "GPL-3.0-or-later"
 rolling = true
 
@@ -13,3 +14,4 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
