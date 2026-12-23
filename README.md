@@ -1,9 +1,9 @@
 # SigmaOS-audit-log
 
 - **Description:** Structured security audit logging with tamper-evident chaining
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~417 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigma-audit`, `sigmaos-audit-log`
 
 ## CLI
