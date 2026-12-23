@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-audit-log"
 version = "0.1.0"
-category = "security"
+category = "Security"
 description = "Structured security audit logging with tamper-evident chaining"
 maintainer = "AaryanSinghChauhan09"
 language = "rust"
